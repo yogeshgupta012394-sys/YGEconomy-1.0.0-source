@@ -1,0 +1,4 @@
+# YGEconomy • Crate Feature Settings
+crates:
+  enabled: true
+  starting-keys: 1

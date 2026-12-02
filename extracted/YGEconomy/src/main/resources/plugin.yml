@@ -1,0 +1,88 @@
+name: YGEconomy
+version: '1.0.0'
+main: com.yg.economy.YGEconomyPlugin
+api-version: '1.20'
+author: YG
+description: All-in-one economy plugin - balance, bank, shop, auction, sell, crates, jobs, daily rewards, Vault support.
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  bal:
+    description: Check your balance
+    aliases: [balance, money, ygbal]
+    usage: /bal [player]
+  pay:
+    description: Pay another player
+    usage: /pay <player> <amount>
+  baltop:
+    description: Richest players
+    aliases: [balancetop, ygtop]
+    usage: /baltop
+  eco:
+    description: Admin economy commands
+    permission: ygeconomy.admin
+    usage: /eco <give|take|set|reset|reload> <player> [amount]
+  bank:
+    description: Bank - deposit, withdraw, interest
+    aliases: [ygbank]
+    usage: /bank [deposit|withdraw|balance] [amount]
+  shop:
+    description: Open the server shop
+    aliases: [yishop, store]
+    usage: /shop
+  ah:
+    description: Auction house
+    aliases: [auction, auctionhouse, ygah]
+    usage: /ah [sell <price>|gui]
+  sell:
+    description: Sell items from your hand or inventory
+    aliases: [sellhand, sellall]
+    usage: /sell <hand|all>
+  crate:
+    description: Open or manage crates
+    aliases: [crates, ygcrate]
+    usage: /crate [crate] | /crate give <player> <crate> <amount>
+  jobs:
+    description: Job system
+    aliases: [job, ygjob]
+    usage: /jobs [join|leave|stats] [job]
+  daily:
+    description: Claim your daily reward
+    aliases: [dailyreward, ygreward]
+    usage: /daily
+  ygeco:
+    description: YGEconomy main command
+    aliases: [ygeconomy]
+    usage: /ygeco <reload|help|version>
+
+permissions:
+  ygeconomy.use:
+    description: Basic economy commands
+    default: true
+  ygeconomy.pay:
+    description: Use /pay
+    default: true
+  ygeconomy.shop:
+    description: Use /shop
+    default: true
+  ygeconomy.auction:
+    description: Use /ah
+    default: true
+  ygeconomy.sell:
+    description: Use /sell
+    default: true
+  ygeconomy.crate:
+    description: Use /crate
+    default: true
+  ygeconomy.jobs:
+    description: Use /jobs
+    default: true
+  ygeconomy.daily:
+    description: Use /daily
+    default: true
+  ygeconomy.bank:
+    description: Use /bank
+    default: true
+  ygeconomy.admin:
+    description: Admin commands
+    default: op

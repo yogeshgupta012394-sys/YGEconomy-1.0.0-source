@@ -1,0 +1,4 @@
+# YGEconomy • Storage Settings
+storage:
+  # Automatic save interval in seconds. Set 0 to disable periodic saves.
+  save-interval-seconds: 300

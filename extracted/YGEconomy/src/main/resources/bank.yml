@@ -1,0 +1,6 @@
+# YGEconomy • Bank Settings
+bank:
+  enabled: true
+  interest-percent: 1.5
+  interest-interval-minutes: 60
+  max-balance: 1000000.0

@@ -1,0 +1,12 @@
+# YGEconomy • Permission Reference
+permissions:
+  use: ygeconomy.use
+  pay: ygeconomy.pay
+  shop: ygeconomy.shop
+  auction: ygeconomy.auction
+  sell: ygeconomy.sell
+  crate: ygeconomy.crate
+  jobs: ygeconomy.jobs
+  daily: ygeconomy.daily
+  bank: ygeconomy.bank
+  admin: ygeconomy.admin

@@ -1,0 +1,5 @@
+# YGEconomy • Shop Settings
+shop:
+  enabled: true
+  title: "&8YGEconomy &8| &fServer Shop"
+  sell-multiplier: 0.5

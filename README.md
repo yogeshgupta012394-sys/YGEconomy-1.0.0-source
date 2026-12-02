@@ -1,4 +1,4 @@
-# YGEconomy 1.0.0 — hardened build
+# YGEconomy 1.0.0 — hardened modular build
 
 Source and release artifacts for the YGEconomy Paper economy plugin.
 
@@ -10,6 +10,25 @@ mvn -B clean package
 ```
 
 Requires Java 17+ and Paper API 1.20.4.
+
+## Server configuration
+
+On first start, YGEconomy creates a clean, commented configuration layout inside `plugins/YGEconomy/`. Every major feature is independently editable and `/ygeco reload` reloads all of them:
+
+- `currency.yml` — symbol, decimals, starting and maximum balance
+- `storage.yml` — auto-save interval
+- `bank.yml` — bank toggle, interest, limits
+- `shop-settings.yml` — shop toggle and sell multiplier
+- `shop.yml` — categories, materials, buy/sell prices
+- `auction.yml` — tax, listing limits and duration
+- `crates-settings.yml` — crate toggle and starting keys
+- `crates.yml` — crate definitions and weighted rewards
+- `jobs.yml` — job toggle, cooldowns and payouts
+- `daily.yml` — daily reward and cooldown
+- `messages.yml` — all editable player-facing messages
+- `permissions.yml` — permission reference
+
+Existing servers with the old monolithic `config.yml` are migrated automatically when the new files are first created.
 
 ## Hardened fixes in this build
 

@@ -1,0 +1,9 @@
+# YGEconomy • Messages
+# Use & color codes. Every message is editable without touching the JAR.
+messages:
+  prefix: "&8[&6&lYG&e&lEconomy&8] &r"
+  no-permission: "&cYou don't have permission to do that."
+  player-only: "&cThis command can only be used in-game."
+  unknown-player: "&cPlayer not found."
+  invalid-amount: "&cInvalid amount."
+  not-enough-money: "&cNot enough money."

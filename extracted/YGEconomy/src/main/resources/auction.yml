@@ -1,0 +1,6 @@
+# YGEconomy • Auction House Settings
+auction:
+  enabled: true
+  tax-percent: 5.0
+  max-listings-per-player: 10
+  duration-hours: 48

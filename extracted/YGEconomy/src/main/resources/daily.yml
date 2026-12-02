@@ -1,0 +1,5 @@
+# YGEconomy • Daily Rewards Settings
+daily:
+  enabled: true
+  amount: 500.0
+  cooldown-hours: 24

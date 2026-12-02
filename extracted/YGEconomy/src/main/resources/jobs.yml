@@ -1,0 +1,10 @@
+# YGEconomy • Jobs Settings
+jobs:
+  enabled: true
+  cooldown-seconds: 1
+  pay:
+    MINING: 5.0
+    FARMING: 4.0
+    KILLING: 8.0
+    FISHING: 6.0
+    WOODCUTTING: 3.0

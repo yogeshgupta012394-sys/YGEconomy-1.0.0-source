@@ -1,0 +1,87 @@
+# ============================================================
+#  YGEconomy Crates
+#  Each crate has display name, icon, and reward list.
+#  Reward "chance" values are relative weights.
+# ============================================================
+
+crates:
+  vote:
+    name: "&a&lVote Crate"
+    icon: CHEST
+    rewards:
+      - type: MONEY
+        amount: 500
+        chance: 40
+        display: "&a$500"
+      - type: MONEY
+        amount: 1500
+        chance: 25
+        display: "&a$1,500"
+      - type: ITEM
+        material: DIAMOND
+        amount: 8
+        chance: 20
+        display: "&b8x Diamond"
+      - type: ITEM
+        material: GOLDEN_APPLE
+        amount: 4
+        chance: 10
+        display: "&64x Golden Apple"
+      - type: COMMAND
+        command: "give %player% netherite_ingot 1"
+        chance: 5
+        display: "&8Netherite Ingot"
+
+  rare:
+    name: "&d&lRare Crate"
+    icon: ENDER_CHEST
+    rewards:
+      - type: MONEY
+        amount: 5000
+        chance: 35
+        display: "&a$5,000"
+      - type: MONEY
+        amount: 15000
+        chance: 20
+        display: "&a$15,000"
+      - type: ITEM
+        material: NETHERITE_INGOT
+        amount: 2
+        chance: 20
+        display: "&82x Netherite Ingot"
+      - type: ITEM
+        material: ELYTRA
+        amount: 1
+        chance: 15
+        display: "&5Elytra"
+      - type: COMMAND
+        command: "give %player% diamond_block 16"
+        chance: 10
+        display: "&b16x Diamond Block"
+
+  legendary:
+    name: "&6&lLegendary Crate"
+    icon: BEACON
+    rewards:
+      - type: MONEY
+        amount: 50000
+        chance: 40
+        display: "&a$50,000"
+      - type: ITEM
+        material: NETHERITE_INGOT
+        amount: 8
+        chance: 25
+        display: "&88x Netherite Ingot"
+      - type: ITEM
+        material: NETHERITE_CHESTPLATE
+        amount: 1
+        chance: 15
+        display: "&8Netherite Chestplate"
+      - type: COMMAND
+        command: "give %player% elytra 1"
+        chance: 12
+        display: "&5Elytra"
+      - type: COMMAND
+        command: "eco give %player% 100000"
+        chance: 8
+        display: "&6$100,000 Jackpot"
