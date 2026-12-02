@@ -38,3 +38,13 @@ Existing servers with the old monolithic `config.yml` are migrated automatically
 - Refunds a crate key when a crate has no valid reward.
 - Ignores invalid or non-positive crate reward weights.
 - Validates auction prices before removing the seller's item.
+
+
+## Imported editable server assets
+
+The release also creates these folders inside `plugins/YGEconomy/`:
+
+- `CoinShop/` — the six uploaded CoinShop/DeluxeMenus files, preserved and editable.
+- `EconomyShopGUI/` — the uploaded server shop config, sections, and shop catalogs, preserved and editable.
+
+These are kept in their original formats. `CoinShop/` uses DeluxeMenus actions and external placeholders, so it is a compatibility asset; the native YGEconomy shop remains `shop.yml`.

@@ -1,0 +1,404 @@
+size: 54
+menu_title: 'Coin Shop > &nCrate Keys'
+open_command:
+ - keyshop
+register_command: true
+anchors:
+  i_f: &insufficient_funds
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cInsufficient Funds!'
+        - '[message]'
+        - '[message] &fYou do not&f have enough Coins'
+        - '[message] &fto purchase that item!'
+        - '[message]'
+items:
+  'back':
+    material: ARROW
+    slot: 49
+    display_name: '&#FF0000&lBACK'
+    lore:
+      - '&8Coinshop'
+      - ''
+      - '&#FF0000Information:'
+      - '&fClick to go back'
+      - '&fto the Coin Shop!'
+      - ''
+      - "&e▶ &l&nClick&e to Return"
+    click_commands:
+      - '[openguimenu] coinshop'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'monthly':
+    material: red_shulker_box
+    slot: 13
+    display_name: '&#FF0000&lDEVIL CRATE'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF0000Information:'
+    - '&fConquer the server with     '
+    - '&fthis limited edition set&f!'
+    - ''
+    - "&e▶ &l&nClick&e to Warp"
+    click_commands:
+      - '[player] warp crates'
+      - '[close]'
+
+  'monthly1':
+    material: red_candle
+    slot: 22
+    display_name: '&#FF0000&lDEVIL KEY &7&l[1X]'
+    amount: 1
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF0000Information:'
+    - '&fGet powerful items and     '
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FF0000Purchase:'
+    - '&#FF0000⏼ &fPrice: &#FF00002500 Coins'
+    - '&#FF0000☄ &fBalance: &#FF0000%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF0000Buy Coins:'
+    - '&#FF0000⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% monthly 1'
+      - '[console] coinsadmin remove %player_name% 2500'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FF0000&lDEVIL KEY &7&l[1X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 2500'
+          deny_commands: *insufficient_funds
+          
+  'monthly3':
+    material: red_candle
+    slot: 31
+    display_name: '&#FF0000&lDEVIL KEY &7&l[3X]'
+    amount: 3
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF0000Information:'
+    - '&fGet powerful items and     '
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FF0000Purchase:'
+    - '&#FF0000⏼ &fPrice: &#FF00007000 Coins'
+    - '&#FF0000☄ &fBalance: &#FF0000%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF0000Buy Coins:'
+    - '&#FF0000⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% monthly 3'
+      - '[console] coinsadmin remove %player_name% 7000'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FF0000&lDEVIL KEY &7&l[3X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 7000'
+          deny_commands: *insufficient_funds
+          
+  'monthly5':
+    material: red_candle
+    slot: 40
+    display_name: '&#FF0000&lDEVIL KEY &7&l[5X]'
+    amount: 5
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF0000Information:'
+    - '&fGet powerful items and     '
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FF0000Purchase:'
+    - '&#FF0000⏼ &fPrice: &#FF000011500 Coins'
+    - '&#FF0000☄ &fBalance: &#FF0000%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF0000Buy Coins:'
+    - '&#FF0000⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% monthly 5'
+      - '[console] coinsadmin remove %player_name% 11500'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FF0000&lDEVIL KEY &7&l[5X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 11500'
+          deny_commands: *insufficient_funds
+          
+  'summer':
+    material: yellow_shulker_box
+    slot: 10
+    display_name: '&#FFEB57&lSUMMER CRATE'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FFEB57Information:'
+    - '&fFeel the summer heat '
+    - '&fwith this powerful crate!'
+    - ''
+    - "&e▶ &l&nClick&e to Warp"
+    click_commands:
+      - '[player] warp crates'
+      - '[close]'
+          
+  'summer1':
+    material: yellow_candle
+    slot: 19
+    display_name: '&#FFEB57&lSUMMER KEY &7&l[1X]'
+    amount: 1
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FFEB57Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FFEB57Purchase:'
+    - '&#FFEB57⏼ &fPrice: &#FFEB571500 Coins'
+    - '&#FFEB57☄ &fBalance: &#FFEB57%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FFEB57Buy Coins:'
+    - '&#FFEB57⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% summer 1'
+      - '[console] coinsadmin remove %player_name% 1500'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FFEB57&lSUMMER KEY &7&l[1X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 1500'
+          deny_commands: *insufficient_funds
+          
+  'summer3':
+    material: yellow_candle
+    slot: 28
+    display_name: '&#FFEB57&lSUMMER KEY &7&l[3X]'
+    amount: 3
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FFEB57Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FFEB57Purchase:'
+    - '&#FFEB57⏼ &fPrice: &#FFEB574250 Coins'
+    - '&#FFEB57☄ &fBalance: &#FFEB57%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FFEB57Buy Coins:'
+    - '&#FFEB57⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% summer 3'
+      - '[console] coinsadmin remove %player_name% 4250'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FFEB57&lSUMMER KEY &7&l[3X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 4250'
+          deny_commands: *insufficient_funds
+          
+  'summer5':
+    material: yellow_candle
+    slot: 37
+    display_name: '&#FFEB57&lSUMMER KEY &7&l[5X]'
+    amount: 5
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FFEB57Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#FFEB57Purchase:'
+    - '&#FFEB57⏼ &fPrice: &#FFEB577000 Coins'
+    - '&#FFEB57☄ &fBalance: &#FFEB57%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FFEB57Buy Coins:'
+    - '&#FFEB57⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% summer 5'
+      - '[console] coinsadmin remove %player_name% 7000'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#FFEB57&lSUMMER KEY &7&l[5X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 7000'
+          deny_commands: *insufficient_funds
+          
+  'winter':
+    material: light_blue_shulker_box
+    slot: 16
+    display_name: '&#00cdf9&lWINTER CRATE'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#00cdf9Information:'
+    - '&fEmbrace the winter chill '
+    - '&fwith this powerful crate!'
+    - ''
+    - "&e▶ &l&nClick&e to Warp"
+    click_commands:
+      - '[player] warp crates'
+      - '[close]'
+          
+  'winter1':
+    material: light_blue_candle
+    slot: 25
+    display_name: '&#00CDF9&lWINTER KEY &7&l[1X]'
+    amount: 1
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#00CDF9Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#00CDF9Purchase:'
+    - '&#00CDF9⏼ &fPrice: &#00CDF91200 Coins'
+    - '&#00CDF9☄ &fBalance: &#00CDF9%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#00CDF9Buy Coins:'
+    - '&#00CDF9⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% winter 1'
+      - '[console] coinsadmin remove %player_name% 1200'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#00CDF9&lWINTER KEY &7&l[1X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 1200'
+          deny_commands: *insufficient_funds
+          
+  'winter3':
+    material: light_blue_candle
+    slot: 34
+    display_name: '&#00CDF9&lWINTER KEY &7&l[3X]'
+    amount: 3
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#00CDF9Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#00CDF9Purchase:'
+    - '&#00CDF9⏼ &fPrice: &#00CDF93400 Coins'
+    - '&#00CDF9☄ &fBalance: &#00CDF9%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#00CDF9Buy Coins:'
+    - '&#00CDF9⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% winter 3'
+      - '[console] coinsadmin remove %player_name% 3400'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#00CDF9&lWINTER KEY &7&l[3X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 3400'
+          deny_commands: *insufficient_funds
+          
+  'winter5':
+    material: light_blue_candle
+    slot: 43
+    display_name: '&#00CDF9&lWINTER KEY &7&l[5X]'
+    amount: 5
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#00CDF9Information:'
+    - '&fGet powerful items and'
+    - '&frewards by unlocking crates!'
+    - ''
+    - '&#00CDF9Purchase:'
+    - '&#00CDF9⏼ &fPrice: &#00CDF95600 Coins'
+    - '&#00CDF9☄ &fBalance: &#00CDF9%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#00CDF9Buy Coins:'
+    - '&#00CDF9⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] excellentcrates key give %player_name% winter 5'
+      - '[console] coinsadmin remove %player_name% 5600'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Key!'
+      - '[message]'
+      - '[message] &fYou just bought &#00CDF9&lWINTER KEY &7&l[5X]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 5600'
+          deny_commands: *insufficient_funds
+          
+          

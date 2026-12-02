@@ -1,0 +1,360 @@
+size: 27
+menu_title: 'Coin Shop > &nName Gradients'
+open_command:
+ - gradientshop
+register_command: true
+anchors:
+  a_b: &alr_bought
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cAlready Purchased!'
+        - '[message]'
+        - '[message] &fYou have already bought this gradient!'
+        - '[message] &fEquip it in &c/gradients&f!'
+        - '[message]'
+  i_f: &insufficient_funds
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cInsufficient Funds!'
+        - '[message]'
+        - '[message] &fYou do not&f have enough Coins'
+        - '[message] &fto purchase that item!'
+        - '[message]'
+items:
+
+  'open_gui':
+    material: WRITABLE_BOOK
+    slot: 26
+    display_name: '&#BE00FF&lEQUIP GRADIENTS'
+    lore:
+    - "&8Coinshop"
+    - ""
+    - "&#BE00FFInformation:"
+    - "&fOpen the Gradient GUI &fto"
+    - "&fchoose your own Name Gradient!"
+    - ""
+    - "&e▶ &l&nClick&e to Open"
+    click_commands:
+    - '[player] gradients'
+
+  'back':
+    material: ARROW
+    slot: 22
+    display_name: '&#FF0000&lBACK'
+    lore:
+      - '&8Coinshop'
+      - ''
+      - '&#FF0000Information:'
+      - '&fClick to go back'
+      - '&fto the Coin Shop!'
+      - ''
+      - "&e▶ &l&nClick&e to Return"
+    click_commands:
+      - '[openguimenu] coinshop'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'inferno':
+    material: BLAZE_POWDER
+    slot: 10
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#FF512F&lI&#F94A3B&lN&#F44247&lF&#EE3B53&lE&#E8335E&lR&#E32C6A&lN&#DD2476&lO'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF512FI&#FC4D35n&#F9493Cf&#F64542o&#F34149r&#F03D4Fm&#EC3856a&#E9345Ct&#E63063i&#E32C69o&#E02870n&#DD2476:'
+    - '&fSet your name ablaze     '
+    - '&fwith the Inferno Gradient!'
+    - ''
+    - '&#FF512FP&#FB4B38u&#F74641r&#F2404Ac&#EE3B53h&#EA355Ba&#E62F64s&#E12A6De&#DD2476:'
+    - '&#FF512F⏼ &fPrice: &#FF512F450 Coins'
+    - '&#FF512F☄ &fBalance: &#FF512F%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF512FB&#FB4C37u&#F7473Fy &#F03D4FC&#EC3856o&#E8335Ei&#E52E66n&#E1296Es&#DD2476:'
+    - '&#FF512F⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.1 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#FF512F&lI&#F94A3B&ln&#F44247&lf&#EE3B53&le&#E8335E&lr&#E32C6A&ln&#DD2476&lo Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradients.gradient.1'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+  'JUNGLE':
+    material: BLAZE_POWDER
+    slot: 11
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#11998E&lJ&#19AA8B&lU&#21BB87&lN&#28CD84&lG&#30DE80&lL&#38EF7D&lE'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#11998EI&#15A18Cn&#18A98Bf&#1CB089o&#1FB888r&#23C086m&#26C885a&#2AD083t&#2DD882i&#31DF80o&#34E77Fn&#38EF7D:'
+    - '&fSet your name wild     '
+    - '&fwith the Jungle Gradient!'
+    - ''
+    - '&#11998EP&#16A48Cu&#1BAF8Ar&#20B988c&#25C486h&#29CF83a&#2EDA81s&#33E47Fe&#38EF7D:'
+    - '&#11998E⏼ &fPrice: &#11998E450 Coins'
+    - '&#11998E☄ &fBalance: &#11998E%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#11998EB&#15A38Cu&#1AAC8Ay &#22BF86C&#27C985o&#2BD283i&#2FDC81n&#34E57Fs&#38EF7D:'
+    - '&#11998E⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.2 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#11998EJ&#19AA8Bu&#21BB87n&#28CD84g&#30DE80l&#38EF7De Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.2'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+
+  'ROSE':
+    material: BLAZE_POWDER
+    slot: 12
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#FF9CC7&lR&#FF87BC&lO&#FF72B2&lS&#FF5DA7&lE'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF9CC7I&#FF96C4n&#FF91C1f&#FF8BBEo&#FF85BBr&#FF7FB8m&#FF7AB6a&#FF74B3t&#FF6EB0i&#FF68ADo&#FF63AAn&#FF5DA7:'
+    - '&fLet your name bloom     '
+    - '&fwith the Rose Gradient!'
+    - ''
+    - '&#FF9CC7P&#FF94C3u&#FF8CBFr&#FF84BBc&#FF7DB7h&#FF75B3a&#FF6DAFs&#FF65ABe&#FF5DA7:'
+    - '&#FF9CC7⏼ &fPrice: &#FF9CC7450 Coins'
+    - '&#FF9CC7☄ &fBalance: &#FF9CC7%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF9CC7B&#FF95C3u&#FF8EC0y &#FF80B9C&#FF79B5o&#FF72B2i&#FF6BAEn&#FF64ABs&#FF5DA7:'
+    - '&#FF9CC7⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.3 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#FF9CC7R&#FF87BCo&#FF72B2s&#FF5DA7e Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.3'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+
+  'ELECTRIC':
+    material: BLAZE_POWDER
+    slot: 13
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#4776E6&lE&#5171E6&lL&#5B6CE7&lE&#6567E7&lC&#7063E8&lT&#7A5EE8&lR&#8459E9&lI&#8E54E9&lC'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#4776E6I&#4D73E6n&#5470E7f&#5A6DE7o&#616AE7r&#6767E7m&#6E63E8a&#7460E8t&#7B5DE8i&#815AE8o&#8857E9n&#8E54E9:'
+    - '&fCharge your name with     '
+    - '&fthe Electric Gradient!'
+    - ''
+    - '&#4776E6P&#5072E6u&#596EE7r&#6269E7c&#6B65E8h&#7361E8a&#7C5DE8s&#8558E9e&#8E54E9:'
+    - '&#4776E6⏼ &fPrice: &#4776E6450 Coins'
+    - '&#4776E6☄ &fBalance: &#4776E6%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#4776E6B&#4F72E6u&#576EE7y &#6767E7C&#6E63E8o&#765FE8i&#7E5CE8n&#8658E9s&#8E54E9:'
+    - '&#4776E6⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.4 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#4776E6E&#5171E6l&#5B6CE7e&#6567E7c&#7063E8t&#7A5EE8r&#8459E9i&#8E54E9c Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.4'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+
+  'FLUX':
+    material: BLAZE_POWDER
+    slot: 14
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#00FF5A&lF&#20E791&lL&#3FCFC8&lU&#5FB7FF&lX'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#00FF5AI&#09F869n&#11F278f&#1AEB87o&#23E596r&#2BDEA5m&#34D8B4a&#3CD1C3t&#45CBD2i&#4EC4E1o&#56BEF0n&#5FB7FF:'
+    - '&fLet your name ripple     '
+    - '&fwith the Flux Gradient!'
+    - ''
+    - '&#00FF5AP&#0CF66Fu&#18ED83r&#24E498c&#30DBADh&#3BD2C1a&#47C9D6s&#53C0EAe&#5FB7FF:'
+    - '&#00FF5A⏼ &fPrice: &#00FF5A450 Coins'
+    - '&#00FF5A☄ &fBalance: &#00FF5A%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#00FF5AB&#0BF76Cu&#15EF7Fy &#2ADFA3C&#35D7B6o&#3FCFC8i&#4AC7DAn&#54BFEDs&#5FB7FF:'
+    - '&#00FF5A⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.5 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#00FF5AF&#20E791l&#3FCFC8u&#5FB7FFx Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.5'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+
+  'SKY':
+    material: BLAZE_POWDER
+    slot: 15
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#56CCF2&lS&#43A6F0&lK&#2F80ED&lY'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#56CCF2I&#52C5F2n&#4FBEF1f&#4BB7F1o&#48B0F0r&#44A9F0m&#41A3EFa&#3D9CEFt&#3A95EEi&#368EEEo&#3387EDn&#2F80ED:'
+    - '&fReach the sky with     '
+    - '&fthe Sky Gradient!'
+    - ''
+    - '&#56CCF2P&#51C3F1u&#4CB9F1r&#47B0F0c&#43A6F0h&#3E9DEFa&#3993EEs&#348AEEe&#2F80ED:'
+    - '&#56CCF2⏼ &fPrice: &#56CCF2450 Coins'
+    - '&#56CCF2☄ &fBalance: &#56CCF2%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#56CCF2B&#52C4F1u&#4DBBF1y &#45AAF0C&#40A2EFo&#3C99EFi&#3891EEn&#3388EEs&#2F80ED:'
+    - '&#56CCF2⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.6 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#56CCF2S&#43A6F0k&#2F80EDy Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.6'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds
+
+
+  'GOLD':
+    material: BLAZE_POWDER
+    slot: 16
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    display_name: '&#F7971E&lG&#FAAB14&lO&#FCBE0A&lL&#FFD200&lD'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#F7971EI&#F89C1Bn&#F8A219f&#F9A716o&#FAAC13r&#FBB210m&#FBB70Ea&#FCBD0Bt&#FDC208i&#FEC705o&#FECD03n&#FFD200:'
+    - '&fLet your name shine     '
+    - '&fwith the Gold Gradient!'
+    - ''
+    - '&#F7971EP&#F89E1Au&#F9A617r&#FAAD13c&#FBB50Fh&#FCBC0Ba&#FDC308s&#FECB04e&#FFD200:'
+    - '&#F7971E⏼ &fPrice: &#F7971E450 Coins'
+    - '&#F7971E☄ &fBalance: &#F7971E%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#F7971EB&#F89E1Bu&#F9A417y &#FBB111C&#FBB80Do&#FCBE0Ai&#FDC507n&#FECB03s&#FFD200:'
+    - '&#F7971E⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set namegradient.gradient.7 true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 450'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Gradient!'
+      - '[message]'
+      - '[message] &fYou just bought the &#F7971EG&#FAAB14o&#FCBE0Al&#FFD200d Name Gradient&f!'
+      - '[message] &fEquip it in &a/gradients&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'namegradient.gradient.7'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 450'
+          deny_commands: *insufficient_funds

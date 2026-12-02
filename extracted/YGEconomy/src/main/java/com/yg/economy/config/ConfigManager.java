@@ -42,6 +42,8 @@ public final class ConfigManager {
             }
             files.put(resource, YamlConfiguration.loadConfiguration(target));
         }
+        copyEditableTree("CoinShop");
+        copyEditableTree("EconomyShopGUI");
     }
 
     public void reload() {
@@ -66,6 +68,66 @@ public final class ConfigManager {
             plugin.getLogger().info("[YGEconomy] Migrated " + root + " settings to " + resource + ".");
         } catch (IOException e) {
             plugin.getLogger().warning("[YGEconomy] Could not migrate " + resource + ": " + e.getMessage());
+        }
+    }
+
+    private static final String[] EDITABLE_ASSETS = {
+            "CoinShop/README.txt",
+            "CoinShop/chatcolors.yml",
+            "CoinShop/coinshop.yml",
+            "CoinShop/cratekeys.yml",
+            "CoinShop/namegradients.yml",
+            "CoinShop/sellwands.yml",
+            "CoinShop/tags.yml",
+            "EconomyShopGUI/README.txt",
+            "EconomyShopGUI/config.yml",
+            "EconomyShopGUI/sections/Blocks.yml",
+            "EconomyShopGUI/sections/Decoration.yml",
+            "EconomyShopGUI/sections/Dyes.yml",
+            "EconomyShopGUI/sections/Enchanting.yml",
+            "EconomyShopGUI/sections/Farming.yml",
+            "EconomyShopGUI/sections/Food.yml",
+            "EconomyShopGUI/sections/Miscellaneous.yml",
+            "EconomyShopGUI/sections/Mobs.yml",
+            "EconomyShopGUI/sections/Music.yml",
+            "EconomyShopGUI/sections/Ores.yml",
+            "EconomyShopGUI/sections/Potions.yml",
+            "EconomyShopGUI/sections/Redstone.yml",
+            "EconomyShopGUI/sections/SpawnEggs.yml",
+            "EconomyShopGUI/sections/Spawners.yml",
+            "EconomyShopGUI/sections/Workstations.yml",
+            "EconomyShopGUI/sections/Z_EverythingElse.yml",
+            "EconomyShopGUI/shops/Blocks.yml",
+            "EconomyShopGUI/shops/Decoration.yml",
+            "EconomyShopGUI/shops/Dyes.yml",
+            "EconomyShopGUI/shops/Enchanting.yml",
+            "EconomyShopGUI/shops/Farming.yml",
+            "EconomyShopGUI/shops/Food.yml",
+            "EconomyShopGUI/shops/Miscellaneous.yml",
+            "EconomyShopGUI/shops/Mobs.yml",
+            "EconomyShopGUI/shops/Music.yml",
+            "EconomyShopGUI/shops/Ores.yml",
+            "EconomyShopGUI/shops/Potions.yml",
+            "EconomyShopGUI/shops/Redstone.yml",
+            "EconomyShopGUI/shops/SpawnEggs.yml",
+            "EconomyShopGUI/shops/Spawners.yml",
+            "EconomyShopGUI/shops/Workstations.yml",
+            "EconomyShopGUI/shops/Z_EverythingElse.yml"
+    };
+
+    private void copyEditableTree(String resourceRoot) {
+        for (String path : EDITABLE_ASSETS) {
+            if (!path.startsWith(resourceRoot + "/")) {
+                continue;
+            }
+            File target = new File(plugin.getDataFolder(), path);
+            if (!target.exists()) {
+                File parent = target.getParentFile();
+                if (parent != null) {
+                    parent.mkdirs();
+                }
+                plugin.saveResource(path, false);
+            }
         }
     }
 

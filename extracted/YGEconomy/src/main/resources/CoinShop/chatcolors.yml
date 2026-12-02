@@ -1,0 +1,339 @@
+size: 27
+menu_title: 'Coin Shop > &nChat Colors'
+open_command:
+ - chatcolorshop
+register_command: true
+anchors:
+  a_b: &alr_bought
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cAlready Purchased!'
+        - '[message]'
+        - '[message] &fYou have already bought this color!'
+        - '[message] &fEquip it in &c/chatcolor gui&f!'
+        - '[message]'
+  i_f: &insufficient_funds
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cInsufficient Funds!'
+        - '[message]'
+        - '[message] &fYou do not&f have enough Coins'
+        - '[message] &fto purchase that item!'
+        - '[message]'
+items:
+
+  'open_gui':
+    material: WRITABLE_BOOK
+    slot: 26
+    display_name: '&#BE00FF&lEQUIP CHAT COLORS'
+    lore:
+    - "&8Coinshop"
+    - ""
+    - "&#BE00FFInformation:"
+    - "&fOpen the Chat Color GUI &fto"
+    - "&fchoose your own chat color!"
+    - ""
+    - "&e▶ &l&nClick&e to Open"
+    click_commands:
+    - '[player] chatcolor gui'
+
+  'back':
+    material: ARROW
+    slot: 22
+    display_name: '&#FF0000&lBACK'
+    lore:
+      - '&8Coinshop'
+      - ''
+      - '&#FF0000Information:'
+      - '&fClick to go back'
+      - '&fto the Coin Shop!'
+      - ''
+      - "&e▶ &l&nClick&e to Return"
+    click_commands:
+      - '[openguimenu] coinshop'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'red':
+    material: RED_DYE
+    slot: 10
+    display_name: '&#ff3c3b&lRED CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#ff3c3bInformation:'
+    - '&fStand out in chat with     '
+    - '&fa Red Chat Color!'
+    - ''
+    - '&#ff3c3bPurchase:'
+    - '&#ff3c3b⏼ &fPrice: &#ff3c3b300 Coins'
+    - '&#ff3c3b☄ &fBalance: &#ff3c3b%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#ff3c3bBuy Coins:'
+    - '&#ff3c3b⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.red true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &cRed Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.red'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+  'orange':
+    material: ORANGE_DYE
+    slot: 11
+    display_name: '&#fe640b&lORANGE CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#fe640bInformation:'
+    - '&fStand out in chat with     '
+    - '&fan Orange Chat Color!'
+    - ''
+    - '&#fe640bPurchase:'
+    - '&#fe640b⏼ &fPrice: &#fe640b300 Coins'
+    - '&#fe640b☄ &fBalance: &#fe640b%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#fe640bBuy Coins:'
+    - '&#fe640b⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.orange true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &6Orange Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.orange'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+
+  'yellow':
+    material: YELLOW_DYE
+    slot: 12
+    display_name: '&#fce300&lYELLOW CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#fce300Information:'
+    - '&fStand out in chat with     '
+    - '&fa Yellow Chat Color!'
+    - ''
+    - '&#fce300Purchase:'
+    - '&#fce300⏼ &fPrice: &#fce300300 Coins'
+    - '&#fce300☄ &fBalance: &#fce300%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#fce300Buy Coins:'
+    - '&#fce300⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.yellow true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &eYellow Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.yellow'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+
+  'green':
+    material: LIME_DYE
+    slot: 13
+    display_name: '&#14fc00&lGREEN CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#14fc00Information:'
+    - '&fStand out in chat with     '
+    - '&fa Green Chat Color!'
+    - ''
+    - '&#14fc00Purchase:'
+    - '&#14fc00⏼ &fPrice: &#14fc00300 Coins'
+    - '&#14fc00☄ &fBalance: &#14fc00%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#14fc00Buy Coins:'
+    - '&#14fc00⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.green true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &aGreen Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.green'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+
+  'aqua':
+    material: LIGHT_BLUE_DYE
+    slot: 14
+    display_name: '&#0aedfc&lAQUA CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#0aedfcInformation:'
+    - '&fStand out in chat with     '
+    - '&fan Aqua Chat Color!'
+    - ''
+    - '&#0aedfcPurchase:'
+    - '&#0aedfc⏼ &fPrice: &#0aedfc300 Coins'
+    - '&#0aedfc☄ &fBalance: &#0aedfc%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#0aedfcBuy Coins:'
+    - '&#0aedfc⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.aqua true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &bAqua Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.aqua'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+
+  'purple':
+    material: PURPLE_DYE
+    slot: 15
+    display_name: '&#b33cfc&lPURPLE CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#b33cfcInformation:'
+    - '&fStand out in chat with     '
+    - '&fa Purple Chat Color!'
+    - ''
+    - '&#b33cfcPurchase:'
+    - '&#b33cfc⏼ &fPrice: &#b33cfc300 Coins'
+    - '&#b33cfc☄ &fBalance: &#b33cfc%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#b33cfcBuy Coins:'
+    - '&#b33cfc⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.purple true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &5Purple Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.purple'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+
+  'pink':
+    material: PINK_DYE
+    slot: 16
+    display_name: '&#f846fc&lPINK CHAT COLOR'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#f846fcInformation:'
+    - '&fStand out in chat with     '
+    - '&fa Pink Chat Color!'
+    - ''
+    - '&#f846fcPurchase:'
+    - '&#f846fc⏼ &fPrice: &#f846fc300 Coins'
+    - '&#f846fc☄ &fBalance: &#f846fc%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#f846fcBuy Coins:'
+    - '&#f846fc⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set chatcolor.pink true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Color!'
+      - '[message]'
+      - '[message] &fYou just bought the &dPink Chat Color&f!'
+      - '[message] &fEquip it in &a/chatcolor gui&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'chatcolor.pink'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds

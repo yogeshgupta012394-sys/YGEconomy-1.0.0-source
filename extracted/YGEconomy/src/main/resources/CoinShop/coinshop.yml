@@ -1,0 +1,107 @@
+menu_title: 'VoltMC > &nCoin Shop'
+open_command: coinshop
+register_command: true
+size: 27
+items:
+
+  ## -- INFORMATION -- ##
+  'info':
+    material: SUNFLOWER
+    slot: 10
+    display_name: '&#FFFF00&lWHAT ARE COINS?'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#FFFF00Information:'
+      - '&fGet cool perks such as'
+      - '&fChat Colors, Tags, etc. with'
+      - '&fcoins!'
+      - ' '
+      - '&#FFFF00Purchase Coins:'
+      - '&fBuy coins from our store!'
+      - '&#FFFF00&l⚡ &#FFFF00https://store.yourserver.fun/'
+      - ''
+      - '&e▶ &n&lClick&e for Link'
+    click_commands:
+    - '[close]'
+    - '[player] store'
+   
+  'keys':
+    material: PURPLE_CANDLE
+    slot: 15
+    display_name: '&#D200FB&lCRATE KEYS'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#BE00FFInformation:'
+      - '&fUnbox special rewards from'
+      - '&fcrates using Crate Keys!'
+      - ' '
+      - '&e▶ &n&lClick&e to Open'
+    click_commands:
+      - '[openguimenu] cratekeys'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'chatcolor':
+    material: PURPLE_DYE
+    slot: 12
+    display_name: '&#BE00FF&lCHAT COLORS'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#BE00FFInformation:'
+      - '&fMake your chats vibrant'
+      - '&fand colorful with Chat Colors!'
+      - ' '    
+      - '&e▶ &n&lClick&e to Open'
+    click_commands:
+      - '[openguimenu] chatcolors'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'namegradients':
+    material: BLAZE_POWDER
+    slot: 13
+    display_name: '&#E86100&lNAME GRADIENTS'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#E86100Information:'
+      - '&fAdd some color to your'
+      - '&fname with Gradients!'
+      - ' '
+      - '&e▶ &n&lClick&e to Open'
+    click_commands:
+      - '[openguimenu] namegradients'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'tags':
+    material: NAME_TAG
+    slot: 14
+    display_name: '&#EDC001&lPLAYER TAGS'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#EDC001Information:'
+      - '&fStand out in chat with'
+      - '&fspecial Player Tags!'
+      - ' '  
+      - '&e▶ &n&lClick&e to Open'
+    click_commands:
+      - '[openguimenu] tags'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'sellwands':
+    material: STICK
+    slot: 16
+    display_name: '&#00b4d8&lSELL WANDS'
+    lore:
+      - '&8Coinshop'
+      - ' '
+      - '&#00b4d8Information:'
+      - '&fSell items from chests'
+      - '&fquickly with Sell Wands!'
+      - ' '
+      - '&e▶ &n&lClick&e to Open'
+    click_commands:
+      - '[openguimenu] sellwands'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'

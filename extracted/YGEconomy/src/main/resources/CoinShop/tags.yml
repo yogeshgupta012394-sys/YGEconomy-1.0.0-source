@@ -1,0 +1,563 @@
+size: 36
+menu_title: 'Coin Shop > &nPlayer Tags'
+open_command:
+ - tagshop
+register_command: true
+anchors:
+  a_b: &alr_bought
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cAlready Purchased!'
+        - '[message]'
+        - '[message] &fYou have already bought this tag!'
+        - '[message] &fEquip it in &c/tags&f!'
+        - '[message]'
+  i_f: &insufficient_funds
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cInsufficient Funds!'
+        - '[message]'
+        - '[message] &fYou do not&f have enough Coins'
+        - '[message] &fto purchase that item!'
+        - '[message]'
+
+items:
+  'Simp tag':
+    material: NAME_TAG
+    slot: 10
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#E300FF&lSIMP&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#E300FFInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#E300FFPurchase:'
+    - '&#E300FF⏼ &fPrice: &#E300FF150 Coins'
+    - '&#E300FF☄ &fBalance: &#E300FF%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#E300FFBuy Coins:'
+    - '&#E300FF⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.simp true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#E300FF&lSIMP&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.simp'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'OWO tag':
+    material: NAME_TAG
+    slot: 11
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#FF0082&lOWO&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF0082Information:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#FF0082Purchase:'
+    - '&#FF0082⏼ &fPrice: &#FF0082150 Coins'
+    - '&#FF0082☄ &fBalance: &#FF0082%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF0082Buy Coins:'
+    - '&#FF0082⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.owo true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#FF0082&lOWO&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.owo'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'TOPG tag':
+    material: NAME_TAG
+    slot: 12
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#007DFF&lTOPG&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#007DFFInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#007DFFPurchase:'
+    - '&#007DFF⏼ &fPrice: &#007DFF150 Coins'
+    - '&#007DFF☄ &fBalance: &#007DFF%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#007DFFBuy Coins:'
+    - '&#007DFF⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.topg true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#007DFF&lTOPG&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.topg'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+
+  'slay':
+    material: NAME_TAG
+    slot: 13
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#F9048F&lSLAY&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#F9048FInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#F9048FPurchase:'
+    - '&#F9048F⏼ &fPrice: &#F9048F150 Coins'
+    - '&#F9048F☄ &fBalance: &#F9048F%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#F9048FBuy Coins:'
+    - '&#F9048F⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.slay true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#F9048F&lSLAY&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.slay'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+
+  'sheesh':
+    material: NAME_TAG
+    slot: 14
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#1ffbe9&lS&#2efced&lH&#3dfdf0&lE&#4bfdf4&lE&#5bfef7&lS&#69fffb&lH&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#69fffbInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#69fffbPurchase:'
+    - '&#69fffb⏼ &fPrice: &#69fffb150 Coins'
+    - '&#69fffb☄ &fBalance: &#69fffb%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#69fffbBuy Coins:'
+    - '&#69fffb⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.sheesh true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#1ffbe9&lS&#2efced&lH&#3dfdf0&lE&#4bfdf4&lE&#5bfef7&lS&#69fffb&lH&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.sheesh'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'EXOTIC tag':
+    material: NAME_TAG
+    slot: 15
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#FF3600&LEXOTIC&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF3600Information:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#FF3600Purchase:'
+    - '&#FF3600⏼ &fPrice: &#FF3600150 Coins'
+    - '&#FF3600☄ &fBalance: &#FF3600%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF3600Buy Coins:'
+    - '&#FF3600⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.exotic true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#FF3600&LEXOTIC&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.exotic'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'W tag':
+    material: NAME_TAG
+    slot: 16
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#32FF20&lW&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#32FF20Information:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#32FF20Purchase:'
+    - '&#32FF20⏼ &fPrice: &#32FF20150 Coins'
+    - '&#32FF20☄ &fBalance: &#32FF20%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#32FF20Buy Coins:'
+    - '&#32FF20⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.w true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#32FF20&lW&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.w'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'Daddy tag':
+    material: NAME_TAG
+    slot: 21
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#01FF8D&lDADDY&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#01FF8DInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#01FF8DPurchase:'
+    - '&#01FF8D⏼ &fPrice: &#01FF8D150 Coins'
+    - '&#01FF8D☄ &fBalance: &#01FF8D%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#01FF8DBuy Coins:'
+    - '&#01FF8D⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.daddy true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#01FF8D&lDADDY&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.daddy'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+      
+      
+  'Mommy tag':
+    material: NAME_TAG
+    slot: 22
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#FF3CFD&lMOMMY&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF3CFDInformation:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#FF3CFDPurchase:'
+    - '&#FF3CFD⏼ &fPrice: &#FF3CFD150 Coins'
+    - '&#FF3CFD☄ &fBalance: &#FF3CFD%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF3CFDBuy Coins:'
+    - '&#FF3CFD⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.mommy true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#FF3CFD&lMOMMY&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.mommy'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+  
+  'PRO tag':
+    material: NAME_TAG
+    slot: 23
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#FF2020&lPRO&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FF2020Information:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#FF2020Purchase:'
+    - '&#FF2020⏼ &fPrice: &#FF2020150 Coins'
+    - '&#FF2020☄ &fBalance: &#FF2020%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FF2020Buy Coins:'
+    - '&#FF2020⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.pro true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 150'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#FF2020&lPRO&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.pro'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 150'
+          deny_commands: *insufficient_funds
+
+  'Volt tag':
+    material: NAME_TAG
+    slot: 20
+    amount: 1
+    priority: 1
+    enchantments: 
+      - PROTECTION_ENVIRONMENTAL;1
+    hide_attributes: true
+    hide_enchantments: true
+    display_name: '&8[&#EF7029&lV&#E65E2F&lO&#DE4D35&lL&#D53B3B&lT&8] &f&lTAG'
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#EF7029I&#ED6B2Bn&#EA662Cf&#E8622Eo&#E65D30r&#E35831m&#E15333a&#DE4E34t&#DC4936i&#DA4538o&#D74039n&#D53B3B:'
+    - '&fStand out in chat     '
+    - '&fby using Player Tags!'
+    - ''
+    - '&#EF7029P&#EC692Bu&#E9632Er&#E55C30c&#E25632h&#DF4F34a&#DC4837s&#D84239e&#D53B3B:'
+    - '&#EF7029⏼ &fPrice: &#EF7029850 Coins'
+    - '&#EF7029☄ &fBalance: &#EF7029%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#EF7029B&#EC6A2Bu&#E9642Dy &#E35831C&#E15333o&#DE4D35i&#DB4737n&#D84139s&#D53B3B:'
+    - '&#EF7029⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] lp user %player_name% permission set eternaltags.tag.volt true server=lifesteal'
+      - '[console] coinsadmin remove %player_name% 850'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Tag!'
+      - '[message]'
+      - '[message] &fYou just bought the &8[&#EF7029&lV&#E65E2F&lO&#DE4D35&lL&#D53B3B&lT&8] &fTag!'
+      - '[message] &fEquip it in &a/tags&f.'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        already_bought:
+          type: '!has permission'
+          permission: 'eternaltags.tag.volt'
+          deny_commands: *alr_bought
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 850'
+          deny_commands: *insufficient_funds
+
+      
+  'back':
+    material: ARROW
+    slot: 31
+    display_name: '&#FF0000&lBACK'
+    lore:
+      - '&8Coinshop'
+      - ''
+      - '&#FF0000Information:'
+      - '&fClick to go back'
+      - '&fto the Coin Shop!'
+      - ''
+      - "&e▶ &l&nClick&e to Return"
+    click_commands:
+      - '[openguimenu] coinshop'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+      
+  'open_gui':
+    material: WRITABLE_BOOK
+    slot: 35
+    display_name: '&#BE00FF&lEQUIP TAGS'
+    lore:
+    - "&8Coinshop"
+    - ""
+    - "&#BE00FFInformation:"
+    - "&fOpen the Tags GUI &fto"
+    - "&fchoose your own Player Tag!"
+    - ""
+    - "&e▶ &l&nClick&e to Open"
+    click_commands:
+    - '[player] tags'
+      

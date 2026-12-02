@@ -1,0 +1,192 @@
+size: 36
+menu_title: 'Coin Shop > &nSell Wands'
+open_command:
+ - sellwandshop
+register_command: true
+anchors:
+  i_f: &insufficient_funds
+        - '[close]'
+        - '[message]'
+        - '[message] &4[✘] &cInsufficient Funds!'
+        - '[message]'
+        - '[message] &fYou do not&f have enough Coins'
+        - '[message] &fto purchase that item!'
+        - '[message]'
+items:
+
+  'back':
+    material: ARROW
+    slot: 31
+    display_name: '&#FF0000&lBACK'
+    lore:
+      - '&8Coinshop'
+      - ''
+      - '&#FF0000Information:'
+      - '&fClick to go back'
+      - '&fto the Coin Shop!'
+      - ''
+      - "&e▶ &l&nClick&e to Return"
+    click_commands:
+      - '[openguimenu] coinshop'
+      - '[sound] BLOCK_COMPARATOR_CLICK 1 5'
+
+  'SW100':
+    material: stick
+    slot: 10
+    display_name: '&#FDC05C&lSELLWAND &7&l[1.5x]'
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FDC05CInformation:'
+    - '&fQuickly sell items in chests     '
+    - '&fwith multipliers using SellWands!'
+    - '&#FDC05C> &fUses: &#FDC05C100'
+    - '&#FDC05C> &fMultiplier: &#FDC05C1.5x'
+    - ''
+    - '&#FDC05CPurchase:'
+    - '&#FDC05C⏼ &fPrice: &#FDC05C300 Coins'
+    - '&#FDC05C☄ &fBalance: &#FDC05C%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FDC05CBuy Coins:'
+    - '&#FDC05C⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] axsellwands give %player_name% 1-5x-100u 1'
+      - '[console] coinsadmin remove %player_name% 300'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Sellwand!'
+      - '[message]'
+      - '[message] &fYou just bought &#FDC05C&lSELLWAND &7&l[1.5x]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 300'
+          deny_commands: *insufficient_funds
+
+  'SW250':
+    material: stick
+    slot: 19
+    display_name: '&#FDC05C&lSELLWAND &7&l[1.5x]'
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FDC05CInformation:'
+    - '&fQuickly sell items in chests     '
+    - '&fwith multipliers using SellWands!'
+    - '&#FDC05C> &fUses: &#FDC05C250'
+    - '&#FDC05C> &fMultiplier: &#FDC05C1.5x'
+    - ''
+    - '&#FDC05CPurchase:'
+    - '&#FDC05C⏼ &fPrice: &#FDC05C550 Coins'
+    - '&#FDC05C☄ &fBalance: &#FDC05C%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FDC05CBuy Coins:'
+    - '&#FDC05C⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] axsellwands give %player_name% 1-5x-250u 1'
+      - '[console] coinsadmin remove %player_name% 550'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Sellwand!'
+      - '[message]'
+      - '[message] &fYou just bought &#FDC05C&lSELLWAND &7&l[1.5x]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 550'
+          deny_commands: *insufficient_funds
+          
+          
+  '2SW100':
+    material: blaze_rod
+    slot: 16
+    display_name: '&#FDC05C&lSELLWAND &7&l[2x]'
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FDC05CInformation:'
+    - '&fQuickly sell items in chests     '
+    - '&fwith multipliers using SellWands!'
+    - '&#FDC05C> &fUses: &#FDC05C100'
+    - '&#FDC05C> &fMultiplier: &#FDC05C2x'
+    - ''
+    - '&#FDC05CPurchase:'
+    - '&#FDC05C⏼ &fPrice: &#FDC05C500 Coins'
+    - '&#FDC05C☄ &fBalance: &#FDC05C%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FDC05CBuy Coins:'
+    - '&#FDC05C⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] axsellwands give %player_name% 2-0x-100u 1'
+      - '[console] coinsadmin remove %player_name% 500'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Sellwand!'
+      - '[message]'
+      - '[message] &fYou just bought &#FDC05C&lSELLWAND &7&l[2x]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 500'
+          deny_commands: *insufficient_funds
+
+  '2SW250':
+    material: blaze_rod
+    slot: 25
+    display_name: '&#FDC05C&lSELLWAND &7&l[2x]'
+    enchantments:
+      - DURABILITY;1
+    hide_enchantments: true
+    lore:
+    - '&8Coinshop'
+    - ''
+    - '&#FDC05CInformation:'
+    - '&fQuickly sell items in chests     '
+    - '&fwith multipliers using SellWands!'
+    - '&#FDC05C> &fUses: &#FDC05C250'
+    - '&#FDC05C> &fMultiplier: &#FDC05C2x'
+    - ''
+    - '&#FDC05CPurchase:'
+    - '&#FDC05C⏼ &fPrice: &#FDC05C950 Coins'
+    - '&#FDC05C☄ &fBalance: &#FDC05C%coinsengine_balance_coins% Coins'
+    - ''
+    - '&#FDC05CBuy Coins:'
+    - '&#FDC05C⚡ &fstore.voltmc.fun'
+    - ''
+    - "&e▶ &l&nClick&e to Purchase"
+    click_commands:
+      - '[console] axsellwands give %player_name% 2-0x-250u 1'
+      - '[console] coinsadmin remove %player_name% 950'
+      - '[message] '
+      - '[message] &2[✔] &aPurchased Sellwand!'
+      - '[message]'
+      - '[message] &fYou just bought &#FDC05C&lSELLWAND &7&l[2x]&f!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: javascript
+          expression: '%coinsengine_balance_raw_coins% >= 950'
+          deny_commands: *insufficient_funds
